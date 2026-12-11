@@ -70,8 +70,8 @@ Optional: run a local server with `python3 -m http.server 8000` in this folder, 
 
 ## Structure
 - `index.html`: the start screen
-- `01_start.html` to `92_p_settings.html`: one page per screen, as in Design A, with the fixes applied.
-- `96` to `101`: new Design B pages (upload progress, upload error, undo send, microphone help, results hidden, grading history).
+- `01_start.html` to `121_…`: one page per screen, as in Design A (completed from the Figma prototype), with the fixes applied. Design A's separate help pages (93–97) are replaced by the help panel.
+- `122` to `127`: new Design B pages (upload progress, upload error, undo send, microphone help, results hidden, grading history).
 - `assets/b.css`, `assets/b.js`, `assets/help.js`: the shared Design B styles, behaviour and help content. Icons are inline SVG ([Lucide](https://lucide.dev), ISC licence).
 
 ## Notes
