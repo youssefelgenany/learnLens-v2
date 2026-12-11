@@ -80,3 +80,8 @@ a.cardlink.tour{display:flex;gap:12px;align-items:center;text-decoration:none;co
 .drawer .row{flex-direction:column;gap:14px}
 .drawer h1{font-size:22px}
 .drawer .x{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;border:1px solid #D3DAE0;background:#fff;cursor:pointer;font-size:18px;line-height:1}
+
+/* Fill the whole window instead of a fixed 1280px page (aesthetic, layout) */
+body{width:auto;min-width:1280px}
+.app{width:auto;min-height:100vh}
+.main{min-width:0}
