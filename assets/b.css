@@ -1,0 +1,82 @@
+/* Design B: shared fixes loaded after each page's own styles */
+
+/* Readability and contrast (colour/contrast rule, Fitts) */
+body{font-size:14px}
+.small{font-size:12.5px}
+.muted,.sub,.crumb,.who .s,.side .foot{color:#4F5A67}
+.navlabel{color:#5B6675}
+
+/* Bigger targets (Fitts' law) */
+.btn{height:42px;padding:0 18px}
+.nav a{padding:11px 12px;font-size:14px}
+.tab{min-height:34px}
+
+/* Immediate feedback on press (perceptual causality) */
+.btn,.nav a,.cardlink,.tab,.pick,.fchip{transition:transform .08s,background .15s,box-shadow .15s}
+.btn:active,.nav a:active,.cardlink:active,.tab:active,.pick:active,.fchip:active{transform:scale(.97)}
+.btn:hover{filter:brightness(.97)}
+a.busy{position:relative;pointer-events:none;opacity:.85}
+a.busy::after{content:"";width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .6s linear infinite;margin-left:6px}
+.nav a.busy::after,.cardlink.busy::after{position:absolute;right:12px;top:50%;margin-top:-7px}
+@keyframes spin{to{transform:rotate(360deg)}}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #2B7A70;outline-offset:2px}
+
+/* Sidebar footer: real Help link + Sign out (H10, H3) */
+.side .foot{flex-direction:column;align-items:stretch;gap:2px;padding:8px 0}
+.side .foot a{display:flex;gap:8px;align-items:center;padding:9px 10px;border-radius:8px;color:#3D4855;text-decoration:none;font-size:13px}
+.side .foot a:hover{background:#F2F6F7}
+
+/* Dialogs (figure/ground) */
+.modal{position:fixed;inset:0;background:rgba(20,30,40,.45);display:flex;align-items:center;justify-content:center;z-index:50}
+.modal[hidden]{display:none}
+.dlg{background:#fff;border-radius:14px;padding:22px;width:460px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.pick{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid #E4E9EC;border-radius:10px;margin-top:10px;color:inherit;text-decoration:none}
+.pick:hover{border-color:#1E5E57;background:#F4FAF8}
+.pick>span{display:flex;flex-direction:column}
+button.btn{font-family:inherit;cursor:pointer}
+
+/* Upload progress with % (H1) */
+.bar.big{height:12px;border-radius:6px;background:#E4E9EC;overflow:hidden}
+.bar.big i{display:block;height:100%;background:#1E5E57;transition:width .2s}
+.stage{display:flex;gap:10px;align-items:center;margin-top:12px;color:#8A949F}
+.stage .dotx{width:12px;height:12px;border-radius:50%;border:2px solid #C5CDD4}
+.stage.on{color:#1F2A37;font-weight:600}.stage.on .dotx{border-color:#1E5E57;border-right-color:transparent;animation:spin .7s linear infinite}
+.stage.ok{color:#14504A}.stage.ok .dotx{background:#1E5E57;border-color:#1E5E57}
+
+/* Error messages (H9) */
+.err{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:12px;background:#FFF7F5;border:1px solid #F1D3CD}
+.fixlist{margin:6px 0 0 18px;line-height:1.8}
+
+/* Teacher dashboard search and filters (H7) */
+.tools{display:flex;gap:12px;align-items:center;margin-top:12px}
+.search{display:flex;gap:8px;align-items:center;flex:1;max-width:340px;height:40px;padding:0 12px;border:1px solid #D3DAE0;border-radius:8px;background:#fff;color:#5B6675}
+.search input{border:0;outline:0;flex:1;font:inherit;background:transparent}
+.fchips{display:flex;gap:6px}
+.fchip{height:34px;padding:0 12px;border-radius:17px;border:1px solid #D3DAE0;background:#fff;font:inherit;font-size:12.5px;cursor:pointer}
+.fchip.on{background:#E6F1EF;border-color:#9CC4BD;color:#14504A;font-weight:600}
+tr.hide{display:none}
+.empty{padding:14px;color:#5B6675}
+
+/* Pause alerts toggle (interruption) */
+.pause{height:32px;padding:0 10px;border-radius:16px;border:1px solid #D3DAE0;background:#fff;font:inherit;font-size:12px;cursor:pointer;color:#3D4855}
+.pause.on{background:#FDF1DC;border-color:#F0DDB4;color:#8A5300}
+body.paused .bell .dot{display:none}
+
+/* Help pages (H10) */
+.faq{border-top:1px solid #EEF1F4;padding:10px 0}.faq:first-of-type{border-top:0;margin-top:6px}
+.faq summary{cursor:pointer;font-weight:600}.faq p{margin-top:6px}
+.tourlist{margin:10px 0 0 20px;line-height:1.9}
+.kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid #C5CDD4;border-bottom-width:2px;border-radius:5px;background:#fff;font-size:12px;text-align:center}
+.keys{margin-top:8px}.keys td{padding:6px 8px 6px 0;border:0}
+a.cardlink.tour{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}.tour .go{margin-left:auto}.tour .ti{width:40px;height:40px;border-radius:10px;background:#EAF5F2;display:flex;align-items:center;justify-content:center;color:#14504A}
+
+/* Toasts and shortcut overlay */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1F2A37;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+
+/* Help side panel (H10) */
+.drawer{position:fixed;inset:0;z-index:55;background:rgba(20,30,40,.35)}
+.drawer[hidden]{display:none}
+.drawer .panel{position:absolute;right:0;top:0;bottom:0;width:520px;background:#F5F7F8;overflow:auto;padding:24px;box-shadow:-12px 0 40px rgba(0,0,0,.15)}
+.drawer .row{flex-direction:column;gap:14px}
+.drawer h1{font-size:22px}
+.drawer .x{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;border:1px solid #D3DAE0;background:#fff;cursor:pointer;font-size:18px;line-height:1}

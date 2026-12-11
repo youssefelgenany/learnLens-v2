@@ -1,8 +1,29 @@
-# LearnLens: AI-assisted assessment for Grades 1–5
+# LearnLens v2 (Design B)
 
-CSEN 909 Human Computer Interaction, Winter 2026. Team **Five Stars**, Milestone 3 coded front-end (optional bonus).
+CSEN 909 Human Computer Interaction, Winter 2026. Team **Five Stars**.
 
-LearnLens helps a teacher grade scanned handwritten exams. The system reads the answers (OCR) and suggests grades, learning gaps and red flags. **The teacher checks and approves every step**, and students only see results their teacher has published. This repository is a clickable HTML/CSS front-end of the full workflow, with simulated AI output. There is no back-end, as the course brief allows.
+This is **Design B**: the Milestone 3 prototype (Design A, in the original LearnLens repository) improved with the heuristics and rules from the course. It is used in the usability experiment that compares Design A with Design B using the SUS questionnaire.
+
+LearnLens helps a teacher grade scanned handwritten exams. The system reads the answers and suggests grades, learning gaps and red flags. **The teacher checks and approves every step**, and students only see results their teacher has published. This is a clickable HTML/CSS front-end with simulated AI output and no back-end.
+
+## What changed from Design A
+
+| Rule from the course | Change in Design B |
+|---|---|
+| H1 Visibility of system status | Upload progress bar with % and the steps "Uploading, Checking the photos, Putting pages in order" |
+| H2 Match with the real world, message delivery | No jargon: "OCR Verification" is now "Check the Scan", AI confidence is written in plain words |
+| H3 User control, paired actions | Undo send after submitting, Unpublish results (with confirmation), Sign out |
+| H4 Consistency | Same menu and page labels in every view; new pages reuse the same step bar |
+| H7 Flexibility and efficiency, generalize | Search and stage filters on the teacher dashboard, "Keep all AI marks", keyboard shortcuts (← → between questions, ? for the list, G then D for the dashboard), grading history |
+| H8 Minimalist design, Hick's law | Removed the duplicate Upload tile; the long student list in Class Analytics is folded away |
+| H9 Recognise and recover from errors | Clear error pages for a file that is too large and a blocked microphone, each with steps to fix it |
+| H10 Help and documentation | Help & accessibility opens a help panel on every page: 1-minute tour, FAQ, accessibility tips, shortcuts |
+| Task design, KLM-GOMS | One check before submitting instead of three |
+| Fitts' law, colour contrast | Bigger buttons and menu items, larger text, darker grey text |
+| Perceptual causality | Every button shows that it was pressed straight away |
+| Avoid interruption | Teachers can pause alerts while grading |
+
+The full audit of Design A is in `docs/heuristics-audit.md`.
 
 ## Live demo
 After GitHub Pages is turned on (see below), the demo is at:
@@ -49,14 +70,13 @@ Optional: run a local server with `python3 -m http.server 8000` in this folder, 
 
 ## Structure
 - `index.html`: the start screen
-- `01_start.html` to `92_p_settings.html`: one self-contained page per screen. The CSS is inline and the icons are inline SVG ([Lucide](https://lucide.dev), ISC licence).
+- `01_start.html` to `92_p_settings.html`: one page per screen, as in Design A, with the fixes applied.
+- `96` to `101`: new Design B pages (upload progress, upload error, undo send, microphone help, results hidden, grading history).
+- `assets/b.css`, `assets/b.js`, `assets/help.js`: the shared Design B styles, behaviour and help content. Icons are inline SVG ([Lucide](https://lucide.dev), ISC licence).
 
 ## Notes
 - All names, grades and answers are fictional sample data.
 - OCR, grading, flags and transcripts are hard-coded to simulate AI output.
-
-## Screenshots
-`docs/screenshots/` has a picture of every screen (01 to 92), in the same order as the pages.
 
 ## Put it on GitHub
 1. On github.com, click **New repository**, give it a name (for example `learnlens-frontend`), make it **Public**, and click **Create repository**.
